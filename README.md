@@ -2,11 +2,9 @@
 
 Ayın 15'inde kıllanan Patrik Cemal'in Gabar'a tırmanma hikâyesi. Tek sayfa, tamamı kodla çizilmiş animasyonlar, oynanabilir bir oyun, bir karışım laboratuvarı ve hiçbir şey satmayan bir matcha dükkânı.
 
-## Streamlit'te yayınla
+## Web Sitesi
 
-1. Bu klasörün **içindekileri** bir GitHub deposuna yükle (`app.py` deponun kökünde olsun, `site/` klasörü de yanında).
-2. [share.streamlit.io](https://share.streamlit.io) adresinde **Create app** de, depoyu seç.
-3. **Main file path** alanına `app.py` yaz, yayınla.
+https://killi-matcha.streamlit.app/
 
 API anahtarı, veritabanı ya da ek ayar gerekmiyor.
 
