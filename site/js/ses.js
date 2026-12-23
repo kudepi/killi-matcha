@@ -1,0 +1,10 @@
+/* Sesler: hepsi tarayıcıda üretilir, dosya yok. Ses.cal('ad') — kapalıysa sessizce geçer. */
+(function(){let ac=null,acik=false,dongu=null;
+function b(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function n(f0,f1,d,tip,g,t0){const a=b(),o=a.createOscillator(),v=a.createGain(),t=a.currentTime+(t0||0);o.type=tip||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(f1,1),t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g||.12,t+.015);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function gur(d,f,g,t0){const a=b(),t=a.currentTime+(t0||0),u=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=u.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),q=a.createBiquadFilter(),v=a.createGain();s.buffer=u;q.type='bandpass';q.frequency.value=f;v.gain.value=g||.2;s.connect(q).connect(v).connect(a.destination);s.start(t)}
+const L={tik:()=>n(900,700,.05,'square',.04),zipla:()=>n(220,620,.18,'triangle',.12),boost:()=>{n(110,1400,.7,'sawtooth',.07);gur(.6,900,.12)},ez:()=>{gur(.16,1800,.4);n(180,60,.14,'square',.08)},
+ uluma:()=>{n(260,520,.7,'sine',.14);n(520,560,.9,'sine',.13,.65);n(560,210,1.1,'sine',.12,1.5);n(265,528,.7,'triangle',.05)},dokul:()=>gur(.7,500,.2),kase:()=>{n(120,50,.12,'square',.2);gur(.08,400,.5)},
+ kazan:()=>[392,494,587,784,988].forEach((f,i)=>n(f,f,.28,'triangle',.11,i*.11)),kaybet:()=>[392,370,349,330].forEach((f,i)=>n(f,f*.97,i==3?.8:.22,'sawtooth',.06,i*.24)),para:()=>{n(1200,1200,.07,'square',.05);n(1600,1600,.18,'square',.05,.07)}};
+let i=0;function davul(){const p=[1,0,0,2,0,2,1,0,2];const k=p[i++%9];if(k===1)n(130,48,.3,'sine',.3);if(k===2)gur(.06,2600,.16);if(i%9===1||i%9===4)n([146.8,164.8,174.6,196,220][(i*7)%5],147,.35,'sawtooth',.025)}
+window.Ses={get acik(){return acik},ac(v){acik=v;clearInterval(dongu);if(v){b();dongu=setInterval(()=>{if(!document.hidden)davul()},172)}},cal(a){if(acik&&L[a])try{L[a]()}catch(e){}}}})();
